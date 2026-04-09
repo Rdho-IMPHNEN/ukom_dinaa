@@ -1,0 +1,25 @@
+<?php
+// Minimal FPDF stub; replace with full library if needed.
+class FPDF{
+  protected $buffer='';
+  protected $x=10; protected $y=10; protected $lMargin=10; protected $tMargin=10; protected $rMargin=10;
+  function __construct($o='P',$u='mm',$s='A4'){}
+  function AddPage(){ $this->buffer.=""; $this->x=$this->lMargin; $this->y=$this->tMargin; }
+  function SetFont($fam,$style='',$size=12){}
+  function SetMargins($l,$t,$r=null){ $this->lMargin=$l; $this->tMargin=$t; $this->rMargin=$r??$l; }
+  function SetFillColor($r,$g=null,$b=null){}
+  function Cell($w,$h=0,$txt='',$border=0,$ln=0,$align='',$fill=false,$link=''){ $this->buffer.=$txt."\n"; if($ln){ $this->y += ($h?:6); $this->x=$this->lMargin; } else { $this->x += $w; } }
+  function Ln($h=null){ $this->buffer.="\n"; $this->y += ($h?:6); $this->x=$this->lMargin; }
+  function GetX(){ return $this->x; }
+  function GetY(){ return $this->y; }
+  function SetY($y){ $this->y=$y; }
+  function Image($file,$x=null,$y=null,$w=0,$h=0,$type='',$link=''){
+    // no-op placeholder in stub
+    $this->buffer.="[IMG:".basename((string)$file)."]\n";
+  }
+  function Output($dest='I',$name='doc.pdf'){
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: inline; filename="'.($name?:'doc.pdf').'"');
+    echo "%PDF-1.3\n% Minimal stub PDF generated"; 
+  }
+}
